@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>حضور لوفت</title>
+<meta name="theme-color" content="#111111">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111111;--navy2:#3d3d3d;--amber:#111111;--green:#16a34a;--red:#dc2626;--bg:#f2f4f8;--card:#fff;--muted:#6b7280;--line:#e5e7eb;--text:#111827}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:16px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--navy),var(--navy2))}
+.login-card{background:#fff;border-radius:20px;padding:32px 26px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.logo{display:block;width:170px;margin:0 auto 12px}.brand{height:34px}
+.login-card h1{text-align:center;margin:0 0 4px;font-size:22px}
+.login-card p{text-align:center;color:var(--muted);margin:0 0 22px;font-size:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border .2s}
+.field input:focus,.field select:focus{border-color:var(--amber)}
+.field select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none;background:#fff;color:var(--text)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:700}
+.btn:disabled{opacity:.6}
+.login-card p.hint{background:#f3f4f6;border-radius:10px;padding:10px 12px;font-size:13px;color:#374151;margin:0 0 14px}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.avatar{width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:800}
+.who{flex:1;line-height:1.3}
+.who b{display:block;font-size:15px}
+.who span{font-size:12px;opacity:.75}
+.icon-btn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:4}
+.tabs button{flex:1;padding:13px;border:0;background:none;font-size:15px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--navy);border-color:var(--amber)}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.punch-wrap{max-width:440px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.clock{text-align:center}
+.clock .time{font-size:46px;font-weight:800;letter-spacing:1px;color:var(--navy)}
+.clock .date{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-top:10px}
+.pill.in{background:#dcfce7;color:var(--green)}
+.pill.out{background:#f3f4f6;color:var(--muted)}
+.worked{margin-top:8px;font-size:14px;color:var(--muted)}
+.worked b{color:var(--text);font-size:18px}
+.punch-btn{display:block;width:190px;height:190px;margin:22px auto 10px;border-radius:50%;border:0;color:#fff;font-size:24px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.18);transition:transform .15s}
+.punch-btn:active{transform:scale(.96)}
+.punch-btn.go-in{background:radial-gradient(circle at 30% 30%,#22c55e,var(--green))}
+.punch-btn.go-out{background:radial-gradient(circle at 30% 30%,#ef4444,var(--red))}
+.punch-btn small{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:4px}
+.punch-btn:disabled{opacity:.6}
+.geo{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;color:var(--muted);text-align:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#9ca3af;flex:none}
+.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}.dot.wait{background:var(--amber)}
+.note{width:100%;margin-top:14px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;outline:none}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.timeline li:last-child{border:0}
+.tl-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.tl-ico.in{background:#dcfce7}.tl-ico.out{background:#fee2e2}
+.tl-body{flex:1;font-size:14px}
+.tl-body small{display:block;color:var(--muted);font-size:12px}
+.tl-time{font-weight:800;color:var(--navy)}
+.empty{color:var(--muted);text-align:center;font-size:14px;padding:10px}
+h3{margin:0 0 12px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{display:block;font-size:30px;color:var(--navy);margin-top:4px}
+.kpi.g b{color:var(--green)}.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar h3{margin:0;flex:1}
+.bar input,.bar button{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px}
+.bar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{text-align:right;color:var(--muted);font-weight:500;font-size:12.5px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border:0}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.tag.in{background:#dcfce7;color:var(--green)}
+.tag.left{background:#e0e7ff;color:#3730a3}
+.tag.abs{background:#f3f4f6;color:var(--muted)}
+.tag.late{background:#fef3c7;color:#b45309}
+.tag.warn{background:#fee2e2;color:var(--red)}
+.link{display:inline-block;margin-top:8px;color:var(--navy);font-weight:700}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;transition:transform .3s;z-index:50;max-width:90%;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--red)}#toast.ok{background:var(--green)}
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;z-index:40}
+.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--amber);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:45}
+.modal-card{background:#fff;border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-ico{font-size:40px;margin-bottom:6px}
+.modal-card h3{margin:0 0 8px;font-size:19px}
+.modal-card p{color:#374151;font-size:14px;line-height:1.7;margin:0 0 14px}
+.gm-help{background:#f3f4f6;border-radius:12px;padding:12px;text-align:right}
+.gm-later{background:none;border:0;color:var(--muted);margin-top:10px;font-size:14px;padding:8px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}main{padding:12px}}
+</style>
+</head>
+<body>
+<div id="loading" class="loading"><div class="spin"></div></div>
+<section id="login" class="hidden">
+  <div class="login-card">
+    <img class="logo" alt="LOFT" src="data:image/png;base64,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">
+    <h1>الحضور والانصراف</h1>
+    <p>سجّل دخولك برقمك الوظيفي</p>
+    <div class="field"><label>اسم الموظف</label><select id="lg-id"><option value="">— اختر اسمك —</option></select></div>
+    <div class="field" id="f-pin"><label>الرمز السري</label><input id="lg-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" dir="ltr"></div>
+    <div id="f-new" class="hidden">
+      <p class="hint">أول دخول لك — أنشئ رمزاً سرياً من 4 إلى 8 أرقام واحفظه جيداً</p>
+      <div class="field"><label>الرمز السري الجديد</label><input id="lg-new1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" dir="ltr"></div>
+      <div class="field"><label>تأكيد الرمز</label><input id="lg-new2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" dir="ltr"></div>
+    </div>
+    <button class="btn" id="lg-btn" onclick="doLogin()">دخول</button>
+  </div>
+</section>
+<section id="app" class="hidden">
+  <header>
+    <img class="brand" alt="LOFT" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABCBAMAAABa0s42AAAAMFBMVEX///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxs2SiAAAAEHRSTlMA9GzVUq0tjwAAAAAAAAAAJ4+7/AAAAlVJREFUeNrtls9rE1EQx7/7ukbbaNjNGnLpj80mxouRotST0hAbPejBxIigRbbBmqOUlP4fXitIDx49BLyJxD0KatFQ8NBfawUbtDZPsRCqbDxsEpsfm+wcFee0+3Y++52ZffN2gC7myYBknrnjNP+UPE/0z0ecHwsd/lcMP4Q1R4B1+ktWrwAG2u5rZQkQhF3XCtD7pNiuIJRBVKjbrGsFCYAg7K1WHQCx62r42BYowOiQScpBlQymU4Bxg+kFt1uDjQEc2YK16V6BI1sAIYfe/p2AhPgyCMCYGecmAZjlam//tiodHlIlE2CAY5Va95J1BNx+S427C8kPtU8/MBDtP/CvAfeowOoZnXCQAcDmB9Wk5ZD4lqEBr7AejNOqFNh/t0As67mHQZ0EjODW0yjtwz2wvGnal2YrLwJxCmCBXX1P3EuPLSJg/WX9YFIBFWrzeN13pXBNkny+Xf4WCoLY6PN/mOFme0iJ4g8f93/pCiTkYv1KA4Dm69l4qRtw+bMJsMRISVtsjmd3NibWigBYzGgHshUDkQsrz7oMjefPPjcROr3UshiWlfSlHu2dl5WFAwpibGtmZ6kZR/GGHb32szTcWBXvPwo1/985Od3ow7snr8stptyM1J+JqYBuKyS5107JE/ozJ2mwGtdsqmKnllv2GhhAbvSJCQAe7dceB7s4+fHUxMvq9na5at0erE7zSm39U+zoVwBvdjKHTEFM2HjyNRCZ/L7oUKXooAEAU8MN2ZQcmHceWbN5WW45BpNyINpnhD8hHzihwkq0fyOIc0ocwG/DQaCsOYX5JgAAAABJRU5ErkJggg=="><div class="avatar" id="h-av"></div>
+    <div class="who"><b id="h-name"></b><span id="h-sub"></span></div>
+    <button class="icon-btn" onclick="logout()">خروج</button>
+  </header>
+  <nav class="tabs hidden" id="tabs">
+    <button class="on" data-t="punch" onclick="tab('punch')">تسجيلي</button>
+    <button data-t="admin" onclick="tab('admin')">لوحة المدير</button>
+  </nav>
+  <main>
+    <div id="v-punch" class="punch-wrap">
+      <div class="card clock">
+        <div class="time" id="clk">--:--</div>
+        <div class="date" id="dt"></div>
+        <span class="pill out" id="status">خارج الدوام</span>
+        <div class="worked">ساعات اليوم: <b id="worked">0س 0د</b></div>
+        <button class="punch-btn go-in" id="pbtn" onclick="doPunch()">تسجيل دخول<small id="pbtn-sub">بداية الدوام</small></button>
+        <div class="geo" onclick="checkGeo()" style="cursor:pointer"><span class="dot" id="geo-dot"></span><span id="geo-txt">لم يُحدَّد الموقع بعد</span></div>
+        <input class="note" id="note" maxlength="200" placeholder="ملاحظة (اختياري) — مثال: زيارة موقع العميل">
+      </div>
+      <div class="card">
+        <h3>سجل اليوم</h3>
+        <ul class="timeline" id="tl"></ul>
+      </div>
+    </div>
+    <div id="v-admin" class="hidden">
+      <div class="kpis">
+        <div class="kpi"><span>إجمالي الموظفين</span><b id="k-total">0</b></div>
+        <div class="kpi g"><span>داخل الدوام الآن</span><b id="k-in">0</b></div>
+        <div class="kpi a"><span>متأخرون اليوم</span><b id="k-late">0</b></div>
+        <div class="kpi r"><span>لم يحضروا</span><b id="k-abs">0</b></div>
+      </div>
+      <div class="card">
+        <div class="bar"><h3>حالة اليوم</h3><button onclick="loadAdmin()">↻ تحديث</button></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>الموظف</th><th>الحالة</th><th>أول دخول</th><th>آخر خروج</th><th>ساعات العمل</th><th>الموقع</th><th>ملاحظات</th></tr></thead>
+          <tbody id="t-today"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="bar">
+          <h3>الملخص الشهري</h3>
+          <input type="month" id="month" onchange="loadAdmin()">
+          <button class="primary" onclick="doExport()">تصدير إلى Sheets</button>
+        </div>
+        <div id="export-link"></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>الموظف</th><th>أيام الحضور</th><th>إجمالي الساعات</th><th>المتوسط اليومي</th><th>مرات التأخير</th><th>خارج النطاق</th></tr></thead>
+          <tbody id="t-sum"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="bar"><h3>التفاصيل اليومية</h3></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>التاريخ</th><th>الموظف</th><th>أول دخول</th><th>آخر خروج</th><th>ساعات العمل</th><th>التأخير</th></tr></thead>
+          <tbody id="t-detail"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </main>
+</section>
+<div id="geo-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-ico">📍</div>
+    <h3>تفعيل الموقع</h3>
+    <p id="gm-text"></p>
+    <p id="gm-help" class="gm-help hidden"></p>
+    <button class="btn" id="gm-allow" onclick="allowGeo()">📍 السماح بالوصول للموقع</button>
+    <button class="gm-later" onclick="closeGeoModal()">لاحقاً</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const S = { token: null, st: null, recvAt: 0, admin: null };
+const $ = id => document.getElementById(id);
+const LOC = 'ar-KW-u-nu-latn';
+function store(k, v){ try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+const API = 'https://script.google.com/macros/s/AKfycbzZF_LgJs7Mg5Ry54f3jC-bjO3Pgo6aCUm04EiYv0i-X8iaEJxDJZ6osL-yIW2p-DTWFA/exec';
+async function call(fn, ...args){
+  let r;
+  try { r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) }); }
+  catch(e){ throw new Error('تعذّر الاتصال بالخادم، تأكد من الإنترنت'); }
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+function errMsg(e){ return String(e && e.message ? e.message : e).replace(/^(Exception|Error): */,''); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hm(m){ m = Math.max(0, Math.round(m || 0)); return Math.floor(m/60) + 'س ' + (m%60) + 'د'; }
+function busy(on){ $('loading').classList.toggle('hidden', !on); }
+let tt;
+function toast(msg, type){
+  const t = $('toast'); t.textContent = msg; t.className = 'show ' + (type || '');
+  clearTimeout(tt); tt = setTimeout(() => t.className = '', 3800);
+}
+function fail(e){
+  const m = errMsg(e);
+  if (m.indexOf('انتهت الجلسة') > -1) { store('att_token', null); S.token = null; showLogin(); }
+  toast(m, 'err');
+}
+async function init(){
+  tick(); setInterval(tick, 1000);
+  const t = load('att_token');
+  if (!t) { showLogin(); return; }
+  S.token = t;
+  try { render(await call('getState', t)); }
+  catch(e){ fail(e); showLogin(); }
+  finally { busy(false); }
+}
+let teamLoaded = false;
+function loadTeam(){
+  if (teamLoaded) return;
+  call('listTeam').then(list => {
+    teamLoaded = true;
+    const s = $('lg-id');
+    list.forEach(e => { const o = document.createElement('option'); o.value = e.id; o.textContent = e.name; s.appendChild(o); });
+    s.onchange = checkUser;
+    const last = load('att_last'); if (last) { s.value = last; checkUser(); }
+  }).catch(fail);
+}
+let setupMode = false;
+function setMode(m){
+  setupMode = m;
+  $('f-pin').classList.toggle('hidden', m);
+  $('f-new').classList.toggle('hidden', !m);
+  $('lg-btn').textContent = m ? 'إنشاء الرمز والدخول' : 'دخول';
+}
+function checkUser(){
+  const id = $('lg-id').value;
+  if (!id) { setMode(false); return; }
+  call('checkUser', id).then(r => setMode(!!r.setup)).catch(fail);
+}
+function showLogin(){ loadTeam(); busy(false); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
+async function doLogin(){
+  if (!$('lg-id').value) { toast('اختر اسمك من القائمة', 'err'); return; }
+  const b = $('lg-btn'); b.disabled = true; b.textContent = 'جارٍ التحقق…';
+  try {
+    const r = setupMode
+      ? await call('setPin', $('lg-id').value, $('lg-new1').value, $('lg-new2').value)
+      : await call('login', $('lg-id').value, $('lg-pin').value);
+    $('lg-new1').value = ''; $('lg-new2').value = ''; setMode(false);
+    S.token = r.token; store('att_token', r.token); store('att_last', $('lg-id').value); $('lg-pin').value = '';
+    render(r);
+  } catch(e){ fail(e); }
+  finally { b.disabled = false; b.textContent = setupMode ? 'إنشاء الرمز والدخول' : 'دخول'; }
+}
+$('lg-pin').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+$('lg-new2').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+function logout(){
+  call('logout', S.token).catch(()=>{});
+  store('att_token', null); S.token = null; S.admin = null;
+  tab('punch'); showLogin();
+}
+function render(st){
+  S.st = st; S.recvAt = Date.now();
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('h-av').textContent = (st.emp.name || '?').trim().charAt(0);
+  $('h-name').textContent = st.emp.name;
+  $('h-sub').textContent = [st.emp.title, st.company].filter(Boolean).join(' · ');
+  $('tabs').classList.toggle('hidden', !st.emp.isAdmin);
+  $('status').textContent = st.isIn ? 'داخل الدوام' : 'خارج الدوام';
+  $('status').className = 'pill ' + (st.isIn ? 'in' : 'out');
+  const b = $('pbtn');
+  b.className = 'punch-btn ' + (st.isIn ? 'go-out' : 'go-in');
+  b.firstChild.nodeValue = st.isIn ? 'تسجيل خروج' : 'تسجيل دخول';
+  $('pbtn-sub').textContent = st.isIn ? 'إنهاء الوردية' : 'الدوام: ' + (st.shiftText || (st.start + '–' + st.end));
+  $('tl').innerHTML = st.today.length ? st.today.slice().reverse().map(l => `
+    <li><div class="tl-ico ${l.type==='دخول'?'in':'out'}">${l.type==='دخول'?'↘':'↗'}</div>
+      <div class="tl-body">${esc(l.type)}<small>${esc(l.site || 'موقع غير معروف')}${l.zone==='لا'?' · خارج النطاق':''}${l.note?' · '+esc(l.note):''}</small></div>
+      <div class="tl-time">${esc(l.time)}</div></li>`).join('')
+    : '<li class="empty">لا توجد تسجيلات اليوم</li>';
+  tick();
+  checkGeo();
+}
+function tick(){
+  const now = new Date();
+  $('clk').textContent = now.toLocaleTimeString(LOC, { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZone:'Asia/Kuwait' });
+  $('dt').textContent = now.toLocaleDateString(LOC, { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Kuwait' });
+  if (S.st) {
+    const extra = S.st.isIn ? (Date.now() - S.recvAt) / 60000 : 0;
+    $('worked').textContent = hm(S.st.workedMin + extra);
+  }
+}
+function locate(){
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error('المتصفح لا يدعم تحديد الموقع'));
+    navigator.geolocation.getCurrentPosition(
+      p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
+      e => { const er = new Error(e.code === 1 ? 'يجب السماح للمتصفح بالوصول إلى موقعك' : 'تعذّر تحديد الموقع، تأكد من تشغيل الـ GPS'); er.code = e.code; rej(er); },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+}
+function dist(a, b, c, d){
+  const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b);
+  const h = Math.sin(dl/2)**2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function showGeo(g){
+  store('att_geo_ok', '1');
+  let best = null;
+  (S.st.sites || []).forEach(s => { const d = dist(g.lat, g.lng, s.lat, s.lng); if (!best || d - s.radius < best.d - best.radius) best = Object.assign({ d }, s); });
+  if (!best) { setGeo('wait', 'لا توجد مواقع عمل مسجّلة'); return; }
+  const inside = best.d <= best.radius + Math.min(g.acc, 100);
+  setGeo(inside ? 'ok' : 'bad', inside
+    ? 'داخل نطاق: ' + best.name
+    : 'خارج النطاق — أقرب موقع ' + best.name + ' (' + Math.round(best.d) + ' م)');
+}
+function setGeo(cls, txt){ $('geo-dot').className = 'dot ' + cls; $('geo-txt').textContent = txt; }
+/* ---------- نافذة إذن الموقع ---------- */
+function geoHelp(){
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'على الآيفون: الإعدادات ← الخصوصية والأمان ← خدمات الموقع ← فعّلها، ثم اختر Safari (أو Chrome) ← «أثناء استخدام التطبيق». ثم ارجع وأعد تحميل الصفحة.';
+  if (/Android/i.test(ua)) return 'على الأندرويد: اضغط أيقونة القفل 🔒 بجانب الرابط أعلى الشاشة ← الأذونات ← الموقع ← «سماح». وتأكد أن الموقع (GPS) مفعّل من الإشعارات العلوية. ثم أعد تحميل الصفحة.';
+  return 'اضغط أيقونة القفل 🔒 بجانب الرابط في شريط العنوان ← الموقع ← «سماح»، ثم أعد تحميل الصفحة.';
+}
+function openGeoModal(mode){
+  $('geo-modal').classList.remove('hidden');
+  const denied = mode === 'denied';
+  $('gm-text').textContent = denied
+    ? 'إذن الموقع مرفوض حالياً في المتصفح، لذلك لا يمكن تسجيل الحضور. فعّله بهذه الخطوات:'
+    : 'لتسجيل حضورك نحتاج للتأكد أنك في موقع العمل. اضغط الزر بالأسفل ثم اختر «سماح» في النافذة التي ستظهر.';
+  $('gm-help').textContent = denied ? geoHelp() : '';
+  $('gm-help').classList.toggle('hidden', !denied);
+  $('gm-allow').textContent = denied ? 'حاول مرة أخرى' : '📍 السماح بالوصول للموقع';
+}
+function closeGeoModal(){ $('geo-modal').classList.add('hidden'); }
+async function allowGeo(){
+  const b = $('gm-allow'); b.disabled = true; b.textContent = 'جارٍ تحديد الموقع…';
+  try { const g = await locate(); closeGeoModal(); showGeo(g); toast('تم تفعيل الموقع ✓', 'ok'); }
+  catch(e){ setGeo('bad', errMsg(e)); openGeoModal(e.code === 1 ? 'denied' : 'prompt'); if (e.code !== 1) toast(errMsg(e), 'err'); }
+  finally { b.disabled = false; }
+}
+async function geoState(){
+  try { if (navigator.permissions) return (await navigator.permissions.query({ name: 'geolocation' })).state; } catch(e) {}
+  return load('att_geo_ok') ? 'granted' : 'prompt';
+}
+async function checkGeo(){
+  const s = await geoState();
+  if (s !== 'granted') { setGeo('wait', 'الموقع غير مفعّل — اضغط هنا للتفعيل'); openGeoModal(s); return; }
+  setGeo('wait', 'جارٍ تحديد موقعك…');
+  try { showGeo(await locate()); } catch(e){ setGeo('bad', errMsg(e)); if (e.code === 1) openGeoModal('denied'); }
+}
+async function doPunch(){
+  const type = S.st.isIn ? 'خروج' : 'دخول';
+  const b = $('pbtn'); b.disabled = true; $('pbtn-sub').textContent = 'جارٍ تحديد الموقع…';
+  let geo = null;
+  try { geo = await locate(); showGeo(geo); }
+  catch(e){
+    setGeo('bad', errMsg(e));
+    if (e.code === 1) openGeoModal('denied');
+    if (S.st.enforce) { toast(errMsg(e), 'err'); b.disabled = false; render(S.st); return; }
+  }
+  $('pbtn-sub').textContent = 'جارٍ التسجيل…';
+  try {
+    const st = await call('punch', S.token, type, geo, $('note').value);
+    $('note').value = '';
+    render(st);
+    toast(type === 'دخول' ? 'تم تسجيل الدخول ✓' : 'تم تسجيل الخروج ✓', 'ok');
+    if (S.admin) loadAdmin();
+  } catch(e){ fail(e); if (S.st) render(S.st); }
+  finally { b.disabled = false; }
+}
+function tab(t){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('v-punch').classList.toggle('hidden', t !== 'punch');
+  $('v-admin').classList.toggle('hidden', t !== 'admin');
+  if (t === 'admin') loadAdmin();
+}
+async function loadAdmin(){
+  busy(true);
+  try {
+    const d = await call('adminData', S.token, $('month').value);
+    S.admin = d;
+    $('month').value = d.month;
+    $('k-total').textContent = d.kpi.total;
+    $('k-in').textContent = d.kpi.inNow;
+    $('k-late').textContent = d.kpi.late;
+    $('k-abs').textContent = d.kpi.total - d.kpi.present;
+    $('t-today').innerHTML = d.todayRows.map(r => {
+      const cls = r.status === 'داخل الدوام' ? 'in' : r.status === 'غادر' ? 'left' : 'abs';
+      const notes = [r.late ? `<span class="tag late">متأخر ${r.lateBy} د</span>` : '', r.outside ? '<span class="tag warn">خارج النطاق</span>' : ''].join(' ');
+      return `<tr><td><b>${esc(r.name)}</b><br><small style="color:#6b7280">${esc(r.title||r.id)}</small></td>
+        <td><span class="tag ${cls}">${esc(r.status)}</span></td>
+        <td>${esc(r.firstIn||'—')}</td><td>${esc(r.lastOut||'—')}</td>
+        <td>${r.firstIn ? hm(r.worked) : '—'}</td><td>${esc(r.site||'—')}</td><td>${notes.trim()||'—'}</td></tr>`;
+    }).join('') || '<tr><td colspan="7" class="empty">لا يوجد موظفون</td></tr>';
+    $('t-sum').innerHTML = d.summary.map(s => `<tr>
+      <td><b>${esc(s.name)}</b></td><td>${s.days}</td><td>${hm(s.mins)}</td><td>${hm(s.avg)}</td>
+      <td>${s.late ? `<span class="tag late">${s.late}</span>` : '0'}</td>
+      <td>${s.outside ? `<span class="tag warn">${s.outside}</span>` : '0'}</td></tr>`).join('')
+      || '<tr><td colspan="6" class="empty">لا بيانات</td></tr>';
+    $('t-detail').innerHTML = d.detail.map(r => `<tr>
+      <td>${esc(r.day)}</td><td>${esc(r.name)}</td><td>${esc(r.firstIn||'—')}</td><td>${esc(r.lastOut||'—')}</td>
+      <td>${hm(r.worked)}</td><td>${r.late ? `<span class="tag late">${r.lateBy} د</span>` : '—'}</td></tr>`).join('')
+      || '<tr><td colspan="6" class="empty">لا توجد تسجيلات في هذا الشهر</td></tr>';
+  } catch(e){ fail(e); }
+  finally { busy(false); }
+}
+async function doExport(){
+  busy(true);
+  try {
+    const url = await call('exportMonth', S.token, $('month').value);
+    $('export-link').innerHTML = `<a class="link" href="${esc(url)}" target="_blank">✓ تم إنشاء التقرير — افتحه في Google Sheets</a>`;
+  } catch(e){ fail(e); }
+  finally { busy(false); }
+}
+init();
+</script>
+</body>
+</html>
