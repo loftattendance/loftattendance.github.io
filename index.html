@@ -283,6 +283,7 @@ function render(st){
   $('h-name').textContent = st.emp.name;
   $('h-sub').textContent = [st.emp.title, st.company].filter(Boolean).join(' · ');
   $('tabs').classList.toggle('hidden', !st.emp.isAdmin);
+  document.querySelector('[data-t="admin"]').textContent = st.emp.isSupervisor ? 'فريقي' : 'لوحة المدير';
   $('status').textContent = st.isIn ? 'داخل الدوام' : 'خارج الدوام';
   $('status').className = 'pill ' + (st.isIn ? 'in' : 'out');
   const b = $('pbtn');
